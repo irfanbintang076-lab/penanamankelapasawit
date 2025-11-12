@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panduan & Monitoring Penanaman Kelapa Sawit</title>
+  <style>
+    :root {
+      --green-dark: #1e5631;
+      --green-light: #2e8b57;
+      --bg-light: #f1f8f4;
+      --text-dark: #333;
+      --card-bg: rgba(255,255,255,0.9);
+    }
+    body.dark {
+      --bg-light: #121212;
+      --text-dark: #f1f1f1;
+      --card-bg: rgba(40,40,40,0.9);
+    }
+
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+      display: flex;
+      height: 100vh;
+      transition: background 0.4s, color 0.4s;
+    }
+
+    .sidebar {
+      width: 250px;
+      background: var(--green-dark);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      padding-top: 20px;
+      transition: background 0.4s;
+    }
+
+    .sidebar h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .sidebar button {
+      background: none;
+      border: none;
+      color: white;
+      text-align: left;
+      padding: 15px 25px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sidebar button:hover {
+      background: var(--green-light);
+    }
+
+    .toggle-theme {
+      margin: 20px auto;
+      padding: 10px 20px;
+      border: none;
+      background: var(--green-light);
+      color: white;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .toggle-theme:hover {
+      background: #3cb371;
+    }
+
+    .content {
+      flex: 1;
+      padding: 40px;
+      overflow-y: auto;
+      position: relative;
+      transition: background 0.4s;
+      background: url('https://images.unsplash.com/photo-1617957743445-1b5d2cfd21b0?auto=format&fit=crop&w=1400&q=60') no-repeat center center/cover;
+    }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 0;
+      transition: background 0.4s;
+    }
+
+    .content-inner {
+      position: relative;
+      z-index: 1;
+      background: var(--card-bg);
+      padding: 30px;
+      border-radius: 15px;
+      max-width: 900px;
+      margin: auto;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.5s ease;
+    }
+
+    .content-inner.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    h1, h2 {
+      color: var(--green-dark);
+    }
+
+    img {
+      width: 100%;
+      border-radius: 10px;
+      margin: 15px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 8px;
+      text-align: center;
+    }
+
+    th {
+      background: var(--green-dark);
+      color: white;
+    }
+
+    .form-section input, .form-section textarea {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+    .btn {
+      background: var(--green-dark);
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-right: 10px;
+      transition: background 0.3s;
+    }
+
+    .btn:hover {
+      background: var(--green-light);
+    }
+
+    /* Responsif */
+    @media (max-width: 768px) {
+      body {
+        flex-direction: column;
+      }
+      .sidebar {
+        flex-direction: row;
+        overflow-x: auto;
+        width: 100%;
+      }
+      .sidebar button {
+        flex: 1;
+        font-size: 14px;
+        padding: 10px;
+      }
+      .content {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <h2>🌴 SawitDash</h2>
+    <button onclick="showPage('Karya')">📊 Karya</button>
+    <button onclick="showPage('beranda')">🏠 Beranda</button>
+    <button onclick="showPage('persiapan')">📋 Persiapan Lubang</button>
+    <button onclick="showPage('pemindahan')">🌱 Pemindahan Bibit</button>
+    <button onclick="showPage('waktu')">☀️ Waktu Penanaman</button>
+    <button onclick="showPage('perlindungan')">🛡️ Perlindungan Setelah Tanam</button>
+    <button onclick="showPage('pemeliharaan')">💧 Pemeliharaan Awal</button>
+    <button onclick="showPage('pola')">📏 Pola & Jarak Tanam</button>
+    <button onclick="showPage('monitoring')">📊 Monitoring</button>
+    <button class="toggle-theme" onclick="toggleTheme()">🌙 Mode Gelap</button>
+  </div>
+
+  <div class="content">
+    <div class="overlay"></div>
+    <div class="content-inner show" id="page-content">
+      <h1>🌴 Panduan & Monitoring Penanaman Kelapa Sawit</h1>
+      <p>Selamat datang di dashboard interaktif untuk memahami, memantau, dan mengelola penanaman kelapa sawit secara efisien dari persiapan lahan hingga pertumbuhan awal.</p>
+      <img src="https://images.unsplash.com/photo-1600691922864-92b147794d46?auto=format&fit=crop&w=1400&q=80" alt="Kelapa Sawit">
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    const pages = {
+        Karya: `
+            <h1>📊 Karya</h1>
+            <p>Dashboard ini dibuat sebagai bagian dari upaya untuk mendukung ujian budidaya kelapa sawit . Dengan menggabungkan panduan praktis dan sistem monitoring digital, diharapkan para petani dan pengelola lahan dapat meningkatkan produktivitas serta menjaga kesehatan tanaman kelapa sawit.</p>
+            <p>1. Irfan Hakim 23241027<p>
+                <p>2. Salman Ifandi 23241024
+                    <p> 3. Rocky Nababan 23244003<p>`,
+      beranda: `
+        <h1>🌴 Panduan & Monitoring Penanaman Kelapa Sawit</h1>
+        <p>Halaman utama berisi panduan lengkap dan sistem monitoring digital untuk mendukung efisiensi penanaman di lapangan.</p>
+        <img src="https://images.unsplash.com/photo-1600691922864-92b147794d46?auto=format&fit=crop&w=1400&q=80">`,
+      persiapan: `
+        <h1>📋 Persiapan Lubang Tanam</h1>
+        <p>Langkah Persiapan Lubang Tanam
+
+Pilih lokasi pembibitan
+Area datar, tidak tergenang air, dan dekat sumber air.
+Pastikan tanah digemburkan dan bebas batu atau sisa tanaman.
+Siapkan media tanam
+Campur tanah topsoil, pasir, dan pupuk kandang dengan perbandingan 2:1:1.
+Media harus gembur, subur, dan memiliki porositas baik.
+Buat lubang tanam di polibag
+Sesuaikan ukuran lubang dengan polibag besar (±40 × 50 cm).
+Lubang dibuat di tengah agar bibit berdiri tegak.
+Tanam bibit
+Masukkan bibit beserta media lama ke lubang.
+Pastikan akar tidak terlipat dan posisi tegak.
+Tutup lubang dan siram
+Tutup dengan tanah halus dan padatkan perlahan.
+Siram hingga lembap, jangan terlalu becek.
+Pasang naungan sementara
+Lindungi bibit dari sinar matahari langsung selama 2–3 minggu awal adaptasi.</p>
+        <img src="https://images.unsplash.com/photo-1629382037379-bb4f31edc1aa?auto=format&fit=crop&w=1400&q=80">`,
+      pemindahan: `
+        <h1>🌱 Pemindahan Bibit</h1>
+        <p>Pemindahan Bibit Kelapa Sawit
+
+Pemindahan bibit kelapa sawit dilakukan untuk memindahkan bibit dari persemaian ke lahan tanam permanen. Tujuan utamanya adalah memastikan bibit tetap sehat, akar tidak rusak, dan pertumbuhan selanjutnya optimal. Pemindahan dilakukan saat bibit berumur 8–12 bulan dan memiliki tinggi sekitar 50–80 cm.
+Hal yang perlu diperhatikan:
+<p>1. Pilih bibit sehat tanpa penyakit.<p>
+<p>2. Pastikan media tanam cukup lembab untuk mengurangi stres pada bibit.<p>
+<p>3. Lakukan pemindahan pada pagi atau sore hari untuk menghindari panas terik.<p>
+<p>4. Berikan naungan sementara jika cuaca terlalu terik.<p></p>
+        <img src="https://images.unsplash.com/photo-1589739906080-f48d5caa8a6f?auto=format&fit=crop&w=1400&q=80">`,
+      waktu: `
+        <h1>☀️ Waktu Penanaman</h1>
+        <p>Waktu Penanaman Bibit Kelapa Sawit
+
+<p>Waktu penanaman bibit kelapa sawit sangat memengaruhi pertumbuhan awal dan keberhasilan tanam. Pemilihan waktu yang tepat mempertimbangkan cuaca, musim hujan, dan kelembaban tanah.<p>
+
+<p>Hal yang perlu diperhatikan:<p>
+
+<p>1. Tanam saat musim hujan atau tanah lembab agar akar cepat menyesuaikan diri.<p>
+
+<p>2. Hindari penanaman saat musim kemarau panjang karena bibit mudah stres dan layu.<p>
+
+<p>3. Pagi hari atau sore hari adalah waktu terbaik untuk mengurangi stres panas.</p>
+        <img src="https://www.istockphoto.com/id/foto/bibit-kelapa-sawit-atau-pembibitan-gm1418054465-464893953">`,
+      perlindungan: `
+        <h1>🛡️ Perlindungan Setelah Tanam</h1>
+        <p>Perlindungan Bibit Setelah Tanam<p>
+
+<p>Setelah penanaman, bibit kelapa sawit memerlukan perlindungan agar tetap sehat, tumbuh optimal, dan tidak terganggu oleh hama atau kondisi lingkungan. Tahap ini penting terutama 2–3 bulan pertama setelah tanam.<p>
+
+<p>Hal yang perlu diperhatikan:<p>
+
+<p>1. Bibit rentan terhadap stres lingkungan, seperti panas berlebih, kekeringan, atau genangan air.<p>
+
+<p>2. Bibit juga rawan diserang hama dan gulma yang dapat menghambat pertumbuhan.</p>
+        <img src="https://images.unsplash.com/photo-1624576284582-6b2a4e0b5b73?auto=format&fit=crop&w=1400&q=80">`,
+      pemeliharaan: `
+        <h1>💧 Pemeliharaan Awal</h1>
+        <p>Pemeliharaan Awal Bibit
+
+Pemeliharaan awal dilakukan untuk memastikan bibit yang baru ditanam tumbuh dengan baik dan kuat. Fokus utama adalah menjaga kelembaban, nutrisi, dan melindungi bibit dari gangguan lingkungan dan hama.
+
+Periode penting: 2–6 bulan pertama setelah tanam.</p>
+        <img src="https://images.unsplash.com/photo-1617957743445-1b5d2cfd21b0?auto=format&fit=crop&w=1400&q=80">`,
+      pola: `
+        <h1>📏 Pola & Jarak Tanam</h1>
+        <p>Pola tanam segitiga sama sisi 9m x 9m x 9m menghasilkan kepadatan ±143 pohon per hektar.</p>
+        <img src="https://images.unsplash.com/photo-1593952550894-49cddbf32d5d?auto=format&fit=crop&w=1400&q=80">`,
+      monitoring: `
+        <h1>📊 Monitoring Pertumbuhan</h1>
+        <div class="form-section">
+          <input id="plot" placeholder="Plot / Blok">
+          <input id="date" type="date">
+          <input id="height" placeholder="Tinggi (cm)">
+          <input id="leaves" placeholder="Jumlah Daun">
+          <textarea id="note" placeholder="Catatan"></textarea>
+          <button class="btn" id="saveBtn">Simpan</button>
+          <button class="btn" id="clearBtn">Hapus Semua</button>
+          <button class="btn" id="exportBtn">Export CSV</button>
+        </div>
+        <table>
+          <thead><tr><th>Plot</th><th>Tanggal</th><th>Tinggi</th><th>Daun</th><th>Catatan</th></tr></thead>
+          <tbody id="tblBody"></tbody>
+        </table>
+        <canvas id="growthChart" height="100"></canvas>`
+    };
+
+    function showPage(key){
+      const content = document.getElementById('page-content');
+      content.classList.remove('show');
+      setTimeout(()=>{
+        content.innerHTML = pages[key];
+        content.classList.add('show');
+        if(key === 'monitoring') initMonitoring();
+      }, 300);
+    }
+
+    function toggleTheme(){
+      document.body.classList.toggle('dark');
+    }
+
+    // Monitoring system
+    function initMonitoring(){
+      const inputPlot = document.getElementById('plot');
+      const inputDate = document.getElementById('date');
+      const inputHeight = document.getElementById('height');
+      const inputLeaves = document.getElementById('leaves');
+      const inputNote = document.getElementById('note');
+      const saveBtn = document.getElementById('saveBtn');
+      const clearBtn = document.getElementById('clearBtn');
+      const exportBtn = document.getElementById('exportBtn');
+      const tblBody = document.getElementById('tblBody');
+      const storageKey = 'sawitMonitoringData';
+
+      const loadData = ()=> JSON.parse(localStorage.getItem(storageKey) || '[]');
+      const saveData = arr => localStorage.setItem(storageKey, JSON.stringify(arr));
+
+      const renderTable = ()=>{
+        const data = loadData();
+        tblBody.innerHTML = '';
+        data.forEach(row=>{
+          const tr = document.createElement('tr');
+          tr.innerHTML = `<td>${row.plot}</td><td>${row.date}</td><td>${row.height}</td><td>${row.leaves}</td><td>${row.note}</td>`;
+          tblBody.appendChild(tr);
+        });
+        updateChart(data);
+      };
+
+      saveBtn.onclick = ()=>{
+        if(!inputPlot.value || !inputDate.value) return alert('Isi Plot dan Tanggal terlebih dahulu');
+        const data = loadData();
+        data.push({ plot: inputPlot.value, date: inputDate.value, height: inputHeight.value, leaves: inputLeaves.value, note: inputNote.value });
+        saveData(data);
+        renderTable();
+        inputPlot.value = inputDate.value = inputHeight.value = inputLeaves.value = inputNote.value = '';
+      };
+
+      clearBtn.onclick = ()=>{
+        if(confirm('Hapus semua data monitoring?')){
+          localStorage.removeItem(storageKey);
+          renderTable();
+        }
+      };
+
+      exportBtn.onclick = ()=>{
+        const data = loadData();
+        if(!data.length) return alert('Belum ada data untuk diekspor.');
+        let csv = 'Plot,Tanggal,Tinggi,Daun,Catatan\n';
+        data.forEach(r=> csv += `${r.plot},${r.date},${r.height},${r.leaves},"${r.note.replace(/"/g,'""')}"\n`);
+        const blob = new Blob([csv], {type:'text/csv'});
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'monitoring_kelapa_sawit.csv';
+        a.click();
+      };
+
+      const ctx = document.getElementById('growthChart').getContext('2d');
+      let chart;
+      const updateChart = data=>{
+        const sorted = [...data].sort((a,b)=>new Date(a.date)-new Date(b.date));
+        const labels = sorted.map(d=>d.date);
+        const heights = sorted.map(d=>+d.height);
+        if(chart) chart.destroy();
+        chart = new Chart(ctx, {
+          type:'line',
+          data:{ labels, datasets:[{ label:'Tinggi (cm)', data:heights, fill:false, borderColor:'#2e8b57', tension:0.3, borderWidth:2 }] },
+          options:{ scales:{x:{title:{display:true,text:'Tanggal'}},y:{title:{display:true,text:'Tinggi (cm)'}}} }
+        });
+      };
+      renderTable();
+    }
+  </script>
+</body>
+</html>
